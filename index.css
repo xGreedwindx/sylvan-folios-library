@@ -94,7 +94,7 @@ body {
     bottom : 15%;
     right : 10%;
 
-    width : 35%;
+    width : 40%;
 }
 
 .homepage figcaption {
@@ -107,7 +107,7 @@ body {
     transition : opacity 0.3s ease;
 }
 
-.homepage figcaption:hover figcaption {
+.homepage figcaption:hover {
     opacity : 1;
 }
 

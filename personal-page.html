@@ -7,7 +7,6 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Iansui&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="personal-page.css">
@@ -20,14 +19,8 @@
   
   <body>
 
-    <!-- <header>
-      <nav class="">
-        
-      </nav>
-    </header> -->
+    <header>
 
-    <main class="book-canvas">
-      
       <a href="index.html" id="homepage-logo">
         <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/shared-folder/daytime-wooden%20bulletin%20board.webp"
          alt="樹冠下的書藏 Sylvan Folios - 返回主頁"
@@ -37,15 +30,18 @@
       </a>
 
 
-      <button type="button" id="vine-setting" captioned-figure>
-        <img src="1.jpg"
+      <button type="button" id="vine-setting" class="pointable-component captioned-figure">
+        <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/shared-folder/daytime-setting.webp"
          alt=""
          id="vine-img"
-         class="vine-img pointable-component fit-img"
+         class="vine-img fit-img"
         >
         <span>系統設定</span>
       </button>
 
+    </header>
+
+    <main>
 
       <button type="button" id="prev-page-btn" class="page-nav-btn prev-btn" aria-label="上一頁">
         <img src=""
@@ -62,130 +58,157 @@
         >
       </button>
       
+      <div id="book-canvas">
 
-      <div id="page-profile" class="book-page">
+        <div id="page-profile" class="book-page">
         
-        <section id="personal-info">
+          <section id="personal-info">
 
-          <h2>個人資料</h2>
+            <h2>個人資料</h2>
 
-          <form id="personal-info-form" class="personal-info-form">
+            <form id="personal-info-form" class="personal-info-form">
 
-            <label>
-              <img src=""
-              alt="目前大頭貼"
-              id="user-avatar-img"
-              class="user-avatar-img"
-              >
-              更換頭像：
-              <input id="user-avatar" name="user-avatar" type="file" accept="image/*">
-            </label>
-
-
-            <label>
-              姓名： 
-              <input id="user-name" name="user-name" autocomplete="name" type="text" placeholder="更改姓名" required> 
-            </label>
+              <label>
+                <img src=""
+                alt="目前大頭貼"
+                id="user-avatar-img"
+                class="user-avatar-img"
+                >
+                更換頭像：
+                <input id="user-avatar" name="user-avatar" type="file" accept="image/*">
+              </label>
 
 
-            <label>
-              電子郵件：
-              <input id="user-email"
-                name="user-email"
-                autocomplete="email"
-                type="email"
-                placeholder="尚無電子郵件"
-                disabled
-                required>
-            </label>
-            <p>注：電子郵件無法更改，若需更改請聯絡管理員。</p>
+              <label>
+                姓名： 
+                <input id="user-name" name="user-name" autocomplete="name" type="text" placeholder="更改姓名" required> 
+              </label>
 
 
-            <label>
-              自我介紹：
-              <textarea id="personal-introduction" name="personal-introduction" placeholder="請輸入個人簡介"></textarea>
-            </label>
+              <label>
+                電子郵件：
+                <input id="user-email"
+                  name="user-email"
+                  autocomplete="email"
+                  type="email"
+                  placeholder="尚無電子郵件"
+                  disabled
+                  required>
+              </label>
+              <p>注：電子郵件無法更改，若需更改請聯絡管理員。</p>
 
-            
-            <button type="submit">儲存</button>
 
-          </form>
+              <label>
+                自我介紹：
+                <textarea id="personal-introduction" name="personal-introduction" placeholder="請輸入個人簡介"></textarea>
+              </label>
 
-        </section>
+              
+              <button type="submit">儲存</button>
+
+            </form>
+
+          </section>
         
 
-        <div class="page-tools">
+          <div class="page-tools">
 
-          <a href="login.html" id="login-page-btn">
-            <figure  class="captioned-figure">
-              <img src=""
+            <a href="login.html" id="login-page-btn">
+              <figure  class="captioned-figure">
+                <img src=""
+                  alt=""
+                  id="login-img"
+                  class="login-img"
+                >
+                <figcaption>登入頁面</figcaption>
+              </figure>
+            </a>
+
+
+            <a href="" id="report-bonus-btn" aria-label="封存紀錄">
+              <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/sealed-letters.webp"
                 alt=""
-                id="login-img"
-                class="login-img"
+                id="report-bonus-img"
+                class="report-bonus-img"
               >
-              <figcaption>登入頁面</figcaption>
-            </figure>
-          </a>
-
-
-          <a href="" id="report-bonus-btn" aria-label="封存紀錄">
-            <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/sealed-letters.webp"
-              alt=""
-              id="report-bonus-img"
-              class="report-bonus-img"
-            >
-          </a>
-          
-        </div>
+            </a>
+            
+          </div>
         
-      </div>
+        </div>
       
 
-      <div id="page-book" class="book-page">
+        <div id="page-book-file" class="book-page">
 
-        <div role="tablist">
-          <button type="button" id="tab-borrowing" class="tab-btn" role="tab" data-target="panal-borrowing" aria-selected="true">借閱紀錄</button>
-          <button type="button" id="tab-reading" class="tab-btn" role="tab" data-target="panal-reading" aria-selected="false">閱讀紀錄</button>
-          <button type="button" id="tab-collection" class="tab-btn" role="tab" data-target="panal-collection" aria-selected="false">書籍收藏</button>
-        </div>
+          <div role="tablist" id="tablist">
+
+            <button type="button" id="tab-borrowing" class="tab-btn" role="tab" data-target="panel-borrowing" aria-selected="true">
+              <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/daytime-bookmark.webp"
+               alt=""
+               class="fit-img"
+              >
+              <span>借閱紀錄</span>
+            </button>
 
 
-        <section id="panal-borrowing" class="borrowing-record" role="tabpanel" aria-labelledby="tab-borrowing">
+            <button type="button" id="tab-reading" class="tab-btn" role="tab" data-target="panel-reading" aria-selected="false">
+              <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/daytime-bookmark.webp"
+               alt=""
+               class="fit-img"
+              >
+              <span>閱讀紀錄</span>
+            </button>
 
-          <h2>借閱紀錄</h2>
+
+            <button type="button" id="tab-collection" class="tab-btn" role="tab" data-target="panel-collection" aria-selected="false">
+              <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/daytime-bookmark.webp"
+               alt=""
+               class="fit-img"
+              >
+              <span>書籍收藏</span>
+            </button>
+
+          </div>
+
+
+          <section id="panel-borrowing" class="borrowing-record book-content" role="tabpanel" aria-labelledby="tab-borrowing">
+
+            <h2>借閱紀錄</h2>
+            
+          </section>
+
+
+          <section id="panel-reading" class="reading-record book-content" role="tabpanel" aria-labelledby="tab-reading" hidden>
+
+            <h2>閱讀紀錄</h2>
+
+          </section>
+
+
+          <section id="panel-collection" class="book-collection book-content" role="tabpanel" aria-labelledby="tab-collection" hidden>
+
+            <h2>書籍收藏</h2>
+
+          </section> 
+
+
+          <div class="batch-controls">
+
+            <button type="button" id="prev-batch-btn" class="inner-arrow-btn prev-batch" aria-label="上一批書籍">◀</button>
+
+            <span class="batch-indicator" aria-live="polite"></span>
+
+            <button type="button" id="next-batch-btn" class="inner-arrow-btn next-batch" aria-label="下一批書籍">▶</button>
+
+          </div>
           
-        </section>
-
-
-        <section id="panal-reading" class="reading-record" role="tabpanel" aria-labelledby="tab-reading" hidden>
-
-          <h2>閱讀紀錄</h2>
-
-        </section>
-
-
-        <section id="panal-collection" class="book-collection" role="tabpanel" aria-labelledby="tab-collection" hidden>
-
-          <h2>書籍收藏</h2>
-
-        </section> 
-
-
-        <div class="batch-controls">
-
-          <button type="button" id="prev-batch-btn" class="inner-arrow-btn prev-batch" aria-label="上一批書籍">◀</button>
-
-          <span class="batch-indicator" aria-live="polite"></span>
-
-          <button type="button" id="next-batch-btn" class="inner-arrow-btn next-batch" aria-label="下一批書籍">▶</button>
-
         </div>
-        
+
       </div>
       
     </main>
     
-    <dialog arial-labelledy="settings-title"class="setting-menu">
+    <dialog aria-labelledby="settings-title" class="setting-menu">
 
       <h2 id="settings-title">系統設定</h2>
 
