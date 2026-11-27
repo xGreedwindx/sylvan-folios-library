@@ -43,6 +43,7 @@ body {
     position: absolute;
     z-index: 6;
     inset: 0;
+
     background: linear-gradient(
     to right,
     rgba(26, 16, 12, 0.7) 0%,
@@ -53,30 +54,13 @@ body {
 }
 
 #homepage-logo {
-    position : absolute;
-    z-index : 10;
-    top : 0;
-    left : 50%;
-    transform: translateX(-50%);
-
     width : 14%;
 }
 
-#homepage-logo:hover {
-    transform : translateX(-50%) translateY(-0.35cqw) scale(1.03);
-}
-
 #vine-setting {
-    position : absolute;
-    z-index : 10;
-    top : 0% ;
     right : 5%;
 
-    background : none;
-    
     width : 15%;
-
-    text-shadow : 0 5px 5px rgba(18, 9, 4, 0.95);
 }
 
 #personal-page-btn {
@@ -100,15 +84,9 @@ body {
 .homepage figcaption {
     margin-top : -0.5cqw;
 
-    color : #f4e4bc;
+    color : var(--color-ink-on-dark);
     font-size : var(--text-body);
     text-shadow : 0 5px 5px rgba(18, 9, 4, 0.95);
-    opacity : 0.85;
-    transition : opacity 0.3s ease;
-}
-
-.homepage figcaption:hover {
-    opacity : 1;
 }
 
 .column-frame {

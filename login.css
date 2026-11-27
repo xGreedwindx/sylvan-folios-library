@@ -1,0 +1,16 @@
+body {
+    overflow-y : auto;
+
+    background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/daytime-desktop.webp");
+}
+
+#homepage-logo {
+    width : 12%;
+    min-width : 200px;
+}
+
+#vine-setting {
+    right : 5%;
+
+    width : 15%;
+}

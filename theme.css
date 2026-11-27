@@ -1,22 +1,29 @@
 :root {
-    --color-ink-primary: hsl(30, 50%, 15%);      /* 主要文字、標題 */
-    --color-ink-secondary: hsl(30, 47%, 66%);    /* 提示小字、佔位符 */
-    --color-border: hsla(30, 40%, 20%, 0.35);    /* 輸入框與標題底線 */
-    --color-surface: hsla(30, 40%, 20%, 0.08);   /* 輸入框微深透光底色 */
+    --color-ink-primary   : hsl(30, 50%, 15%);         /* 主要文字 */
+    --color-ink-secondary : hsl(30, 47%, 66%);         /* 佔位符 */
+    --color-ink-third     : hsl(30, 30%, 40%);         /* 提示小字 */
+    --color-border        : hsla(30, 40%, 20%, 0.35);  /* 輸入框與標題底線 */
+    --color-surface       : hsla(30, 40%, 20%, 0.08);  /* 輸入框微深透光底色 */
+    --color-background    : hsl(17, 35%, 14%);         /* 背景、底板顏色 */
 
-    --color-accent: hsl(35, 65%, 45%);/* 點綴色（色相 35 琥珀金） */
+    --color-ink-on-dark : hsl(43, 72%, 85%); /* 點綴色（燙金）*/
+    --color-seal        : hsl(10, 65%, 45%); /* 點綴色（朱砂紅）*/
 
-    --font-elvish: "Tangerine", "Iansui", cursive, serif;
-    --text-title : clamp(20px, 1.85cqw, 36px);
-    --text-body : clamp(14px, 1.15cqw, 22px);
-    --text-small : clamp(12px, 0.95cqw, 17px);
+    --font-main  : "Tangerine", "Iansui", cursive, serif;
+    --font-cjk   : "Iansui", serif;   /* 直書、純中文用 */
+    --text-title : clamp(20px, 1.85cqw, 36px);/*標題大小*/
+    --text-body  : clamp(14px, 1.15cqw, 22px);/*主要大小*/
+    --text-small : clamp(12px, 0.95cqw, 17px);/*小字*/
+
+    --filter-glow  : drop-shadow(0 0 0.7cqw hsla(35, 84%, 63%, 0.75));     /*發光*/
+    --filter-shadow: drop-shadow(0.1cqw 0 0.5cqw rgba(107, 58, 26, 0.89)); /*陰影*/
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
   margin : 0;
   padding: 0;
-  font-family: var(--font-elvish);
+  font-family: var(--font-main);
 }
 
 body {
@@ -24,7 +31,7 @@ body {
     justify-content : center;
     align-items : center;
 
-    background-color : #301e17;
+    background-color : var(--color-background);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -44,7 +51,7 @@ button {
     border-radius : 0.25cqw;
 
     padding : 0.2cqw 0.6cqw;
-    color :#f4e4bc;
+    color : var(--color-ink-on-dark);
     cursor : pointer;
 }
 
@@ -53,16 +60,12 @@ a {
     color : inherit;
 }
 
-.pointable-component {
-    cursor: pointer;
-    transition : transform 0.3s ease, filter 0.3s ease;
+[hidden] {
+    display : none !important;
 }
 
-.pointable-component:hover {
-    transform : translateY(-0.35cqw) scale(1.03);
-    filter : drop-shadow(0 0 0.7cqw hsla(35, 84%, 63%, 0.75))
-}
 
+/*通用圖片類別*/
 .captioned-figure {
     display : flex;
     flex-direction : column;
@@ -74,4 +77,49 @@ a {
     display : block;
     width : 100%;
     height : auto;
+}
+
+
+/* 動畫 */
+.pointable-component {
+    transition : translate 0.3s, transform 0.4s ease, filter 0.3s ease, opacity 0.3s ease;
+}
+
+.pointable-component:not([aria-selected="true"]) {
+    cursor: pointer;
+    opacity : 0.9;
+}
+
+.pointable-component:not([aria-selected="true"]):hover,
+.pointable-component:not([aria-selected="true"]):focus-visible,
+:focus-visible > .pointable-component {
+    transform : translateY(-0.35cqw) scale(1.05);
+    filter : var(--filter-glow);
+    opacity : 1;
+}
+
+
+/* 元件共用 */
+#homepage-logo {
+    position : absolute;
+    z-index : 10;
+    top : 0;
+    left : 50%;
+    transform: translateX(-50%);
+}
+
+#vine-setting {
+    position : absolute;
+    z-index : 10;
+    top : 0% ;
+    translate : 0 -50%;
+
+    background : none;
+
+    text-shadow : 0 5px 5px rgba(18, 9, 4, 0.95);
+}
+
+#vine-setting:hover,
+#vine-setting:focus-visible {
+    translate : 0 0;
 }
