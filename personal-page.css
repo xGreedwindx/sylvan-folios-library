@@ -1,5 +1,6 @@
 :root {
-    --book-w : clamp(1260px, min(135vw, calc(100dvh * (2752 / 1536))), 2300px); /*書寬,main大小*/
+    --book-ratio : calc(2752 / 1536);
+    --book-w : clamp(1260px, min(135vw, calc(100dvh * var(--book-ratio))), 3000px); /*書寬,main大小*/
 }
 
 body {
@@ -13,12 +14,12 @@ main {
     z-index : 1;
 
     background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/daytime-book-background.webp");
-    background-size : 100% 100%;    
+    background-size : cover;    
     background-position : center;
     background-repeat : no-repeat;
     
     width : var(--book-w);
-    aspect-ratio : 2752 / 1536;
+    aspect-ratio : var(--book-ratio);
     container-type : inline-size;
 
     flex : none;
@@ -35,9 +36,6 @@ main {
     column-gap: 5%;
 
     padding : 9% 20% 10%;
-    
-    font-size : var(--text-body);
-    color : var(--color-ink-primary);
 }
 
 .page-nav-btn {
@@ -98,19 +96,21 @@ main {
 }
 
 .book-page-title {
-    font-size : var(--text-title);
+    box-sizing: content-box;
+    height : 1.3em;
+
     margin : 1cqw;
     padding-bottom : 0.4cqw;
     border-bottom : 1px solid rgba(58, 38, 24, 0.3);
+    font-size : var(--text-title);
 }
 
 .book-content {
     display : flex;
-    flex-direction : column;
+    flex-direction : column;    
 
     flex : 1;
     min-height : 0;
-    /* background : white; */
 }
 
 /***書頁-個人資料***/
@@ -118,31 +118,33 @@ main {
     padding : 0 6% 10% 0;
 }
 
+#page-tools {
+    display : flex;
+    align-items : center;
+    gap : 0.4em;
+}
+
+#report-bonus-btn {
+    align-self: baseline;
+}
+
+#report-bonus-img {
+    height: 1.4em;
+    width : auto;
+}
+
+#login-link {
+    margin-left : auto;
+    font-size : var(--text-body);
+}
+
 #login-page-btn {
     flex-direction : row;
-
-    position : absolute;
-    z-index : 10;
-    top : 1%;
-    right : 2%;
-
-    width : 40%;
-    height : 10%;
 }
 
 #login-img {
     height : 2em;
     width : auto;
-}
-
-#report-bonus-img {
-    position : absolute;
-    z-index : 10;
-    top : 1%;
-    left : 30%;
-
-    width : 11%;
-    height : 11%;
 }
 
 #personal-info-form {
@@ -199,8 +201,10 @@ main {
 }
 
 #save-button {
-    width : 15%;
-    margin-top : auto;
+    width : auto;
+    padding : 0.3em 1em;
+    align-self : flex-start;
+    white-space : nowrap;
 }
 
 
@@ -317,7 +321,7 @@ main {
 }
 
 
-/* 基於header */
+/* 共用工具 */
 #homepage-logo {
     width : calc(var(--book-w) * 0.14);
 }
@@ -326,8 +330,4 @@ main {
     right : calc((50% - (var(--book-w) / 2)) + var(--book-w) * 0.05);
 
     width : calc(var(--book-w) * 0.15);
-}
-
-.page-nav-btn {
-    width : 10%
 }

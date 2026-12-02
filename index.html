@@ -94,14 +94,41 @@
 
     </main>
 
-    <dialog aria-labelledby="welcome-dialog" class="welcome-dialog">
+    <dialog aria-labelledby="welcome-title" id="welcome-dialog">
 
-      <h2 id="welcome-dialog"></h2>
+      <section id="welcome-contain">
+        <p id="welcome-title" lang="en">Well met, traveller, and welcome beneath the canopy.</p>
+        <p lang="zh-TW" class="translation">旅人，歡迎來到樹冠下的書藏。</p>
 
-      <p></p>
+        <p lang="en">Take down any volume you please, and linger as long as you like; let this study be your own.</p>
+        <p lang="zh-TW" class="translation">架上的書都能慢慢翻，就把這裡當成你自己的角落吧。</p>
 
-      <form method="dialog">
-        <button aria-label="關閉歡迎視窗">X</button>
+        <p lang="en">Ere you begin, a few small matters:</p>
+        <p lang="zh-TW" class="translation">開始之前，有幾件小事想先說：</p>
+
+        <ul>
+          <li>
+            <p lang="en">Turned broad and wide, the study shows itself whole - though upright, too, it serves.</p>
+            <p lang="zh-TW" class="translation">橫著看（橫屏）時，書房的模樣最完整；直著看也無妨。</p>
+          </li>
+
+          <li>
+            <p lang="en">Each word and picture here was set down by a lone keeper, leaf by leaf. Should you carry them elsewhere, speak the name of their source.</p>
+            <p lang="zh-TW" class="translation">這裡的一字一畫，都是館主一個人慢慢搭起來的。若想分享，請註明出處，別直接帶走。</p>
+          </li>
+
+          <li>
+            <p lang="en">The study is hushed for now, holding none but you and the books it keeps. If fellow wanderers come in time, pray help keep its quiet.</p>
+            <p lang="zh-TW" class="translation">目前書房還很安靜，只有你以及這裡的藏書。將來若有其他旅者到訪，也還請一起守著這份寧靜。</p>
+          </li>
+        </ul>
+
+        <p lang="en">Fare well among these pages.</p>
+        <p lang="zh-TW" class="translation">願你在這裡讀得愉快。</p>
+      </section>
+
+      <form method="dialog" id="close-button">
+        <button autofocus aria-label="關閉歡迎視窗">X</button>
       </form>
 
     </dialog>

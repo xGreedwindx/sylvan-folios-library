@@ -3,17 +3,17 @@ body {
 }
 
 main {
-  display : flex;
-  justify-content : center;
-  /* align-items : center; */ 
+    position : relative;
+    z-index : 1;
 
-  background : gray;
+    background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/daytime-back-panel.webp");
+    background-position : center;
+    background-repeat : no-repeat;
 
-  width : min(100vw, calc(100dvh * (2752 / 1536)));
-  max-width : 2300px;
-  aspect-ratio: 2752 / 1536;
-  container-type: inline-size;
-  /* padding : 13% 18.5%; */
+    width : min(100vw, calc(100dvh * (2752 / 1536)));
+    max-width : 2300px;
+    aspect-ratio: 2752 / 1536;
+    container-type: inline-size;
 }
 
 #homepage-logo {

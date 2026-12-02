@@ -18,8 +18,10 @@
   </head>
   
   <body>
+    
+    <header>
 
-    <a href="index.html" id="homepage-logo">
+      <a href="index.html" id="homepage-logo">
         <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/shared-folder/daytime-wooden%20bulletin%20board.webp"
          alt="樹冠下的書藏 Sylvan Folios - 返回主頁"
          id="wooden-board-img"
@@ -37,21 +39,197 @@
         >
         <span>系統設定</span>
       </button>
+
+    </header>
     
-    <main class="login-page">
+    
+    <main>
 
-        <section>
+      <a href="personal-page.html" id="personal-page-link">
+        <figure id="personal-page-btn" class="captioned-figure pointable-component">
+          <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/quill-and-ink.webp"
+           alt=""
+           id="personal-page-img"
+          >
+          <figcaption>返回書庫</figcaption>
+        </figure>
+      </a>
 
-        </section>
+      <div id="oauth-group">
+        <button type="button" class="oauth-btn">以 Google 繼續</button>
+        <button type="button" class="oauth-btn">以 GitHub 繼續</button>
+      </div>
+
+      <section id="login" class="letter-content">
+        
+        <h2 class="letter-title">登入</h2>
+
+        <article class="letter-main">
+          <p lang="en">Well met, traveller, and welcome beneath the canopy.</p>
+          <p lang="zh-TW" class="translation">旅人，歡迎來到樹冠下的書藏。</p>
+
+          <p lang="en">Take down any volume you please, and linger as long as you like; let this study be your own.</p>
+          <p lang="zh-TW" class="translation">架上的書都能慢慢翻，就把這裡當成你自己的角落吧。</p>
+
+          <p lang="en">Ere you begin, a few small matters:</p>
+          <p lang="zh-TW" class="translation">開始之前，有幾件小事想先說：</p>
+        </article>
+        
+        <a href="#register" id="register-link" class="toggle-link"> 
+          <figure class="toggle-btn captioned-figure pointable-component">
+            <img src=""
+             alt=""
+             id="register-link-img"
+             class="toggle-img fit-img"
+            >
+            <figcaption>申請</figcaption>
+          </figure>
+        </a>
+
+        <form action="" class="letter-form">
+
+          <label class="field-email">電子郵件email：
+            <input
+             type="email"
+             id="login-email"
+             name="login-email"
+             autocomplete="username"
+             placeholder="example@xxx.com"
+             required>
+          </label>
+          
+          <label class="field-password">密碼Password：
+            <input
+             type="password"
+             id="login-password"
+             name="login-password"
+             autocomplete="current-password"
+             placeholder="••••••"
+             required>
+          </label>
+
+          <div class="password-tool">
+            <button type="button" id="forgot-password-btn">忘記密碼</button>
+            <button type="button" class="show-password-btn" aria-pressed="false">顯示密碼</button>
+          </div>
+          
+          <button type="submit" class="submit-button">登入</button>
+
+        </form>
+
+      </section>
 
 
-        <section>
+      <section id="register" class="letter-content" hidden>
 
-        </section>
+        <h2 class="letter-title">註冊</h2>
 
-        <button type="button">確認</button>
+        <article class="letter-main">
+          <p lang="en">Well met, traveller, and welcome beneath the canopy.</p>
+          <p lang="zh-TW" class="translation">旅人，歡迎來到樹冠下的書藏。</p>
+
+          <p lang="en">Take down any volume you please, and linger as long as you like; let this study be your own.</p>
+          <p lang="zh-TW" class="translation">架上的書都能慢慢翻，就把這裡當成你自己的角落吧。</p>
+
+          <p lang="en">Ere you begin, a few small matters:</p>
+          <p lang="zh-TW" class="translation">開始之前，有幾件小事想先說：</p>
+        </article>
+
+        <a href="#login" id="login-link" class="toggle-link"> 
+          <figure class="toggle-btn captioned-figure pointable-component">
+            <img src=""
+             alt=""
+             id="login-link-img"
+             class="toggle-img fit-img"
+            >
+            <figcaption>登入</figcaption>
+          </figure>
+        </a>
+
+        <form action="" class="letter-form">
+
+          <label class="field-name">使用者名稱username：
+            <input
+             type="text"
+             id="register-username"
+             name="register-username"
+             autocomplete="nickname"
+             placeholder="ex_username"
+             required>
+          </label>
+
+          <label class="field-email">電子郵件email：
+            <input
+             type="email" 
+             id="register-email" 
+             name="register-email"
+             autocomplete="username" 
+             placeholder="example@xxx.com"
+             required>
+          </label>
+          
+          <label class="field-password">密碼Password：
+            <input
+             type="password" 
+             id="register-password" 
+             name="register-password" 
+             autocomplete="new-password"
+             minlength="6"
+             placeholder="••••••"
+             required>
+          </label>
+
+          <div class="password-tool">
+            <button type="button" class="show-password-btn" aria-pressed="false">顯示密碼</button>
+          </div>
+
+          <button type="submit" class="submit-button">註冊</button>
+
+        </form> 
+
+      </section>
 
     </main>
     
+
+    <dialog aria-labelledby="settings-title" class="setting-menu">
+
+      <h2 id="settings-title">系統設定</h2>
+
+      <ul>
+        <li>
+          <button type="button" id="theme-menu-btn">
+            <img src="" alt="" class="theme-img">
+            <span>切換主題</span>
+          </button>
+        </li>
+
+
+        <li>
+          <button type="button" id="language-menu-btn" disabled>
+            <img src="" alt="" class="language-img">
+            <span>切換語言</span>
+          </button>
+        </li>
+
+
+        <li>
+          <button type="button" id="about-menu-btn" disabled>
+            <img src="" alt="" class="about-img">
+            <span>使用教學</span>
+          </button>
+        </li>
+
+
+        <li>
+          <button type="button" id="close-menu-btn">
+            <img src="" alt="" class="close-img">
+            <span>關閉選單</span>
+          </button>
+        </li>
+      </ul>
+
+    </dialog>
+
   </body>
 </html>

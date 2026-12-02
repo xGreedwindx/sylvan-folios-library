@@ -11,11 +11,11 @@ body {
     background-position : center;
     background-repeat : no-repeat;
 
-    width: min(100vw, calc(100dvh * (2752 / 1536)));
-    max-width: 2300px;
-    height: 100dvh;
-    aspect-ratio: 2752 / 1536;
-    container-type: inline-size;
+    width : min(100vw, calc(100dvh * (2752 / 1536)));
+    max-width : 3000px;
+    height : 100dvh;
+    aspect-ratio : 2752 / 1536;
+    container-type : inline-size;
 }
 
 .homepage::after {
@@ -85,7 +85,6 @@ body {
     margin-top : -0.5cqw;
 
     color : var(--color-ink-on-dark);
-    font-size : var(--text-body);
     text-shadow : 0 5px 5px rgba(18, 9, 4, 0.95);
 }
 
@@ -119,4 +118,83 @@ body {
 #right-column {
     right : -5%;
     transform: scaleX(-1);  
+}
+
+
+/* welcome dialog */
+#welcome-dialog {
+    --welcome-w : min(90vw, 88dvh);
+    --welcome-en-size: clamp(12px, 6cqw, 40px);
+    --welcome-zh-size: clamp(10px, 3.2cqw, 24px);
+
+    background: url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/index-img/welcome-parchment.webp");
+    background-size : 100% 100%;
+    background-position : center;
+    background-repeat : no-repeat;
+    overflow : hidden;
+
+    border : none;
+    padding : 
+        calc(var(--welcome-w) * 0.1)
+        calc(var(--welcome-w) * 0.13)
+        calc(var(--welcome-w) * 0.05)
+        calc(var(--welcome-w) * 0.24);
+    margin : auto;
+    aspect-ratio: 2352 / 2400;
+    width : var(--welcome-w);
+    container-type: inline-size;
+
+    text-align : center;
+    color : var(--color-ink-primary);
+    filter : var(--filter-shadow);
+}
+
+#welcome-dialog::backdrop {
+    background : hsla(17, 35%, 8%, 0.6);
+}
+
+#welcome-contain {
+    position : relative;
+    height : 100%;
+    overflow-y : auto;
+
+    scrollbar-width : thin;
+    scrollbar-color : var(--color-border) transparent;
+}
+
+#welcome-contain p[lang="en"] {
+    font-family : var(--font-main);
+    font-size : var(--welcome-en-size);
+    line-height : 1.2;
+    text-wrap : balance;
+}
+
+.translation {
+    font-size : var(--welcome-zh-size);
+}
+
+#welcome-contain > .translation:last-of-type {
+    margin-bottom : 0;
+}
+
+#welcome-contain ul {
+    list-style : none;
+}
+
+#welcome-contain li::before {
+    content : "❧" / "";
+    display : block;
+}
+
+#close-button {
+    position : absolute;
+    bottom : 0;
+    left : 54.5%;
+    translate : -50% 0;
+
+    width : calc(var(--welcome-w) * 0.72);
+}
+
+#close-button button {
+    width : 100%;
 }

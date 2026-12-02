@@ -11,19 +11,20 @@
 
     --font-main  : "Tangerine", "Iansui", cursive, serif;
     --font-cjk   : "Iansui", serif;   /* 直書、純中文用 */
-    --text-title : clamp(20px, 1.85cqw, 36px);/*標題大小*/
-    --text-body  : clamp(14px, 1.15cqw, 22px);/*主要大小*/
-    --text-small : clamp(12px, 0.95cqw, 17px);/*小字*/
+
+    /*字體預設以"大型主體"校準(1200-3000px)*/
+    --text-title : clamp(20px, 1.65cqw, 49px);/*標題大小*/
+    --text-body  : clamp(14px, 1.01cqw, 30px);/*主要大小*/
+    --text-small : clamp(12px, 0.78cqw, 23px);/*小字*/
 
     --filter-glow  : drop-shadow(0 0 0.7cqw hsla(35, 84%, 63%, 0.75));     /*發光*/
     --filter-shadow: drop-shadow(0.1cqw 0 0.5cqw rgba(107, 58, 26, 0.89)); /*陰影*/
 }
 
 *, *::before, *::after {
-  box-sizing: border-box;
-  margin : 0;
-  padding: 0;
-  font-family: var(--font-main);
+    box-sizing: border-box;
+    margin : 0;
+    padding: 0;
 }
 
 body {
@@ -38,6 +39,14 @@ body {
     overflow : hidden;
 
     min-height : 100dvh;
+
+    font-family: var(--font-main);
+    color : var(--color-ink-primary);
+    font-size : var(--text-body);
+}
+
+h1, h2, h3 {
+    font-size : inherit;
 }
 
 input, textarea, button {
@@ -62,6 +71,13 @@ a {
 
 [hidden] {
     display : none !important;
+}
+
+.translation {
+    font-family : var(--font-cjk);
+    line-height : 1.5;
+
+    margin-bottom : 1em;
 }
 
 
