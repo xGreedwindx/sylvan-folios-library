@@ -1,6 +1,6 @@
 :root {
     --letter-ratio : calc(2400 / 1586);
-    --letter-w : min(90vw, calc(85dvh * var(--letter-ratio))); /*信寬,main大小*/
+    --letter-w : clamp(800px, min(90vw, calc(85dvh * var(--letter-ratio))), 2550px); /*信寬,main大小*/
 }
 
 body {
@@ -9,7 +9,12 @@ body {
     background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/daytime-desktop.webp");
 }
 
+
 main {
+    --letter-title-size : clamp(24px, 2.6cqw, 60px);
+    --letter-en-size : clamp(12px, 2.4cqw, 40px);
+    --letter-zh-size : clamp(10px, 1.4cqw, 24px);
+
     position : relative;
     z-index : 1;
 
@@ -22,8 +27,11 @@ main {
     width : var(--letter-w);
     aspect-ratio : var(--letter-ratio);
     container-type : inline-size;
-    
     flex : none;
+}
+
+main > * {
+    font-size : var(--letter-zh-size);
 }
 
 
@@ -41,11 +49,7 @@ main {
         "article article"
         "toggle form";
 
-    padding : 5.75% 11.5% 12.7% 19.4%;
-
-    --letter-title-size : clamp(24px, 2.6cqw, 60px);
-    --letter-en-size : clamp(12px, 2.4cqw, 40px);
-    --letter-zh-size : clamp(10px, 1.4cqw, 24px);
+    padding : 5.75% 11% 12.7% 19%;
 }
 
 #personal-page-link {
@@ -60,7 +64,7 @@ main {
 }
 
 #personal-page-img {
-    height : 3em;
+    height : 4cqw;
     width : auto;
 }
 
@@ -72,10 +76,6 @@ main {
 
     display : flex;
     gap : 1.5cqw;
-}
-
-.oauth-btn {
-    font-family : var(--font-cjk);
 }
 
 /** 基於letter-content網格 **/
@@ -109,35 +109,86 @@ main {
     text-wrap : balance;
 }
 
-.translation {
-    font-size : var(--letter-zh-size);
-}
-
 .letter-main > .translation:last-of-type {
     margin-bottom : 0;
 }
 
+
+/***切換元件***/
 .toggle-link {
     grid-area : toggle;
 
-    display : flex;
-    justify-content : center;
-    align-items : center;
+    width : 10cqw;
 }
 
+.toggle-btn {
+    display: grid;
+    grid-template-rows : repeat(2, auto);
+    grid-template-areas : 
+        "img"
+        "figc";
+}
+
+.borrowing-card-img,
+.toggle-img {
+    grid-area : img;
+    align-self : end;
+}
+
+.toggle-text {
+    grid-area : figc;
+    text-align : center;
+}
+
+.toggle-btn::after {
+    grid-area : img;
+
+    content : "";
+    mix-blend-mode : screen;
+    pointer-events : none;
+
+    background-repeat: no-repeat;
+    background-size : 100% 100%;
+
+    aspect-ratio : 2104 / 2260;
+    width : 100%;
+    align-self : end;
+}
+
+#goto-register-btn::after {
+    background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/sapling-particles.webp");
+}
+
+#goto-login-btn::after {
+    background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/world-tree-particles.webp");
+}
+
+
+/***letter表單網格***/
 .letter-form {
     grid-area : form;
 
     display : grid;
-    grid-template-columns : 1fr auto auto auto auto;
+    grid-template-columns : auto auto auto minmax(7cqw, auto);
     grid-template-rows : repeat(2, 1fr);
     grid-template-areas : 
-        ". username email password tools"
-        ". .        .     .        submit";
+        "username email password tools"
+        ".        .     .        submit";
     gap : 0.5cqw;
+
+    justify-content: end;
+    align-items : center;
 }
 
-/***letter表單網格***/
+.field{
+    display : flex;
+    flex-direction : column;
+    justify-content : center;
+    gap : 0.2cqw;
+
+    width : 16.5cqw;
+}
+
 .field-name {
     grid-area : username;
 }
@@ -150,37 +201,74 @@ main {
     grid-area : password;
 }
 
-.password-tool {
-    grid-area : tools;
+.field input {
+    width : 95%;
+    font-family : var(--font-cjk);
+}
 
-    display : grid;
-    grid-template-rows : 1fr 1fr;
-    justify-items : center;
-    align-items : center;
-    gap : 0.2cqw;
+input[type="password"]::-ms-reveal {
+    display : none;
+}
+
+.password-wrap {
+    position : relative;
+}
+
+.password-wrap input {
+    padding-right : 3em;
 }
 
 .show-password-btn {
-    grid-row : 2;
+    position : absolute;
+    top : 50%;
+    right : 5%;
+    translate : 0 -65%;
+
+    display : grid;
+
+    background : none;
+    padding : 0;
+}
+
+.show-password-btn img {
+    grid-area : 1 / 1;
+    transition : opacity 0.3s ease;
+
+    height : 2em;
+}
+
+.seed-open,
+.show-password-btn[aria-pressed="true"] .seed-closed {
+    opacity : 0;
+}
+
+.show-password-btn[aria-pressed="true"] .seed-open {
+    opacity : 1;
+}
+
+#forgot-password-btn {
+    grid-area : tools;
 }
 
 .submit-button {
     grid-area : submit;
+
+    position : relative;
+    justify-self : end;
 }
 
-.letter-form label {
-    display : flex;
-    flex-direction : column;
-    justify-content : center;
-    gap : 0.2cqw;
+.submit-img {
+    position : absolute;
+    top : -0.5em;
+    left : -2.5em;
+
+    height : 2.3em;
 }
 
 .letter-form :where(input[type="text"], input[type="email"], input[type="password"]) {
     background-color : transparent;
     border : none;
     border-bottom : 1px solid var(--color-border);
-
-    width : 80%;
 }
 
 .letter-form :where(input[type="text"], input[type="email"], input[type="password"]):focus {
@@ -192,12 +280,12 @@ main {
 
 /* 共用工具 */
 #homepage-logo {
-    width : 12%;
-    min-width : 200px;
+    width : calc(var(--letter-w) * 0.2);
 }
 
 #vine-setting {
-    right : 5%;
+    right : max(-50px, calc((50% - (var(--letter-w) / 2)) - var(--letter-w) * 0.1));
 
-    width : 15%;
+    width : calc(var(--letter-w) * 0.25);
+    font-size : clamp(10px, calc(var(--letter-w) * 0.014), 24px);
 }

@@ -62,6 +62,7 @@ button {
     padding : 0.2cqw 0.6cqw;
     color : var(--color-ink-on-dark);
     cursor : pointer;
+    font-family : var(--font-cjk);
 }
 
 a {

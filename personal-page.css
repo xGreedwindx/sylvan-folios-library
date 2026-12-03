@@ -262,7 +262,6 @@ main {
     padding-top : 2em;
 
     writing-mode : vertical-rl;
-    font-family : var(--font-cjk);
     font-size : 0.95cqw
 }
 

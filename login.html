@@ -65,55 +65,74 @@
         <h2 class="letter-title">登入</h2>
 
         <article class="letter-main">
-          <p lang="en">Well met, traveller, and welcome beneath the canopy.</p>
-          <p lang="zh-TW" class="translation">旅人，歡迎來到樹冠下的書藏。</p>
+          <p lang="en">Traveller, set down your name and watchword, and I shall fetch the shelf and bookmarks kept for you alone.</p>
+          <p lang="zh-TW" class="translation">旅人，寫下你的名號與密語，讓我為你取來專屬的書架與書籤。</p>
 
-          <p lang="en">Take down any volume you please, and linger as long as you like; let this study be your own.</p>
-          <p lang="zh-TW" class="translation">架上的書都能慢慢翻，就把這裡當成你自己的角落吧。</p>
+          <p lang="en">Should you be but passing through, you are welcome still to rest awhile and leaf through what you will;</p>
+          <p lang="zh-TW" class="translation">若只是路過，也歡迎隨意歇腳翻看；</p>
 
-          <p lang="en">Ere you begin, a few small matters:</p>
-          <p lang="zh-TW" class="translation">開始之前，有幾件小事想先說：</p>
+          <p lang="en">yet without your name in the ledger, no shelf nor bookmark can be readied for you.</p>
+          <p lang="zh-TW" class="translation">不過沒有登記的話，書架與書籤便沒辦法替你準備了。</p>
         </article>
         
-        <a href="#register" id="register-link" class="toggle-link"> 
-          <figure class="toggle-btn captioned-figure pointable-component">
-            <img src=""
+
+        <a href="#register" class="toggle-link"> 
+          <figure id="goto-register-btn" class="toggle-btn pointable-component">
+            <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/borrowing-card.webp"
              alt=""
-             id="register-link-img"
+             class="borrowing-card-img fit-img"
+            >
+            <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/sapling.webp"
+             alt=""
              class="toggle-img fit-img"
             >
-            <figcaption>申請</figcaption>
+            <figcaption class="toggle-text">前往註冊</figcaption>
           </figure>
         </a>
 
+
         <form action="" class="letter-form">
 
-          <label class="field-email">電子郵件email：
+          <div class="field field-email">
+            <label for="login-email">電子郵件email：</label>
             <input
              type="email"
              id="login-email"
              name="login-email"
              autocomplete="username"
              placeholder="example@xxx.com"
-             required>
-          </label>
-          
-          <label class="field-password">密碼Password：
-            <input
-             type="password"
-             id="login-password"
-             name="login-password"
-             autocomplete="current-password"
-             placeholder="••••••"
-             required>
-          </label>
-
-          <div class="password-tool">
-            <button type="button" id="forgot-password-btn">忘記密碼</button>
-            <button type="button" class="show-password-btn" aria-pressed="false">顯示密碼</button>
+             required
+            >
           </div>
           
-          <button type="submit" class="submit-button">登入</button>
+
+          <div class="field field-password">
+            <label for="login-password">密碼Password：</label>
+            <div class="password-wrap">
+              <input
+               type="password"
+               id="login-password"
+               name="login-password"
+               autocomplete="current-password"
+               placeholder="••••••"
+               required
+              >
+              <button type="button" class="show-password-btn pointable-component" aria-pressed="false">
+                <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/seed-open.webp" alt="" class="seed-open">
+                <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/seed-closed.webp" alt="顯示密碼" class="seed-closed">
+              </button>
+            </div>
+          </div>
+
+          <button type="button" id="forgot-password-btn">忘記密碼</button>
+            
+          <button type="submit" class="submit-button pointable-component">
+            <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/sealing-wax.webp"
+             alt=""
+             class="submit-img"
+            >
+            <span>登入</span>
+          </button>
 
         </form>
 
@@ -125,66 +144,88 @@
         <h2 class="letter-title">註冊</h2>
 
         <article class="letter-main">
-          <p lang="en">Well met, traveller, and welcome beneath the canopy.</p>
-          <p lang="zh-TW" class="translation">旅人，歡迎來到樹冠下的書藏。</p>
+          <p lang="en">Inscribe in the ledger the name you go by, your true name, and your watchword;</p>
+          <p lang="zh-TW" class="translation">在名冊上留下你的暱稱、名號與密語吧，</p>
 
-          <p lang="en">Take down any volume you please, and linger as long as you like; let this study be your own.</p>
-          <p lang="zh-TW" class="translation">架上的書都能慢慢翻，就把這裡當成你自己的角落吧。</p>
+          <p lang="en">and hereafter, each time you push open the door,</p>
+          <p lang="zh-TW" class="translation">往後每一次推門進來，</p>
 
-          <p lang="en">Ere you begin, a few small matters:</p>
-          <p lang="zh-TW" class="translation">開始之前，有幾件小事想先說：</p>
+          <p lang="en">your books and your place among their pages shall be waiting just where you left them.</p>
+          <p lang="zh-TW" class="translation">你的藏書與進度都會在原地等你。</p>
         </article>
 
-        <a href="#login" id="login-link" class="toggle-link"> 
-          <figure class="toggle-btn captioned-figure pointable-component">
-            <img src=""
+
+        <a href="#login" class="toggle-link"> 
+          <figure id="goto-login-btn" class="toggle-btn pointable-component">
+            <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/borrowing-card.webp"
              alt=""
-             id="login-link-img"
+             class="borrowing-card-img fit-img"
+            >
+            <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/world-tree.webp"
+             alt=""
              class="toggle-img fit-img"
             >
-            <figcaption>登入</figcaption>
+            <figcaption class="toggle-text">繼續登入</figcaption>
           </figure>
         </a>
 
+
         <form action="" class="letter-form">
 
-          <label class="field-name">使用者名稱username：
+          <div class="field field-name">
+            <label for="register-username">使用者名稱username：</label>
             <input
              type="text"
              id="register-username"
              name="register-username"
              autocomplete="nickname"
-             placeholder="ex_username"
-             required>
-          </label>
+             placeholder="example"
+             required
+            >
+          </div>
 
-          <label class="field-email">電子郵件email：
+
+          <div class="field field-email">
+            <label for="register-email">電子郵件email：</label>
             <input
              type="email" 
              id="register-email" 
              name="register-email"
              autocomplete="username" 
              placeholder="example@xxx.com"
-             required>
-          </label>
+             required
+            >
+          </div>
           
-          <label class="field-password">密碼Password：
-            <input
-             type="password" 
-             id="register-password" 
-             name="register-password" 
-             autocomplete="new-password"
-             minlength="6"
-             placeholder="••••••"
-             required>
-          </label>
 
-          <div class="password-tool">
-            <button type="button" class="show-password-btn" aria-pressed="false">顯示密碼</button>
+          <div class="field field-password">
+            <label for="register-password">密碼Password：</label>
+            <div class="password-wrap">
+              <input
+               type="password" 
+               id="register-password" 
+               name="register-password" 
+               autocomplete="new-password"
+               minlength="6"
+               placeholder="••••••"
+               required
+              >
+              <button type="button" class="show-password-btn pointable-component" aria-pressed="false">
+                <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/seed-open.webp" alt="" class="seed-open">
+                <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/seed-closed.webp" alt="顯示密碼" class="seed-closed">
+              </button>
+            </div>
           </div>
 
-          <button type="submit" class="submit-button">註冊</button>
 
+          <button type="submit" class="submit-button pointable-component">
+            <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/sealing-wax.webp"
+             alt=""
+             class="submit-img"
+            >
+            <span>註冊</span>
+          </button>
+          
         </form> 
 
       </section>
