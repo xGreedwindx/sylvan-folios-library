@@ -43,6 +43,7 @@
     </header>
 
     <main>
+      <h1 class="visually-hidden">個人書庫</h1>
       
       <div id="book-canvas">
 
@@ -169,8 +170,8 @@
             <div class="book-grid">
               <!-- TODO: 等JS能從資料庫抓書放進格子裡、並能用 ◀ ▶ 換批時，三個panel的新增書籍改由 #add-book-template 產生（replaceChildren 會清掉寫死的內容） -->
               <a href="searching-books-page.html">
-                <figure class="book-displaystand captioned-figure pointable-component">
-                  <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/placeholder-book.webp"
+                <figure class="draw-displaystand captioned-figure pointable-component">
+                  <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/add-book.webp"
                   alt=""
                   class="book-cover fit-img"
                   >
@@ -192,8 +193,8 @@
             <div class="book-grid">
 
               <a href="searching-books-page.html">
-                <figure class="book-displaystand captioned-figure pointable-component">
-                  <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/placeholder-book.webp"
+                <figure class="draw-displaystand captioned-figure pointable-component">
+                  <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/add-book.webp"
                   alt=""
                   class="book-cover fit-img"
                   >
@@ -215,8 +216,8 @@
             <div class="book-grid">
 
               <a href="searching-books-page.html">
-                <figure class="book-displaystand captioned-figure pointable-component">
-                  <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/placeholder-book.webp"
+                <figure class="draw-displaystand captioned-figure pointable-component">
+                  <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/add-book.webp"
                   alt=""
                   class="book-cover fit-img"
                   >
@@ -339,7 +340,7 @@
 
     <template id="book-template">
       <a class="book-tile">
-        <figure class="book-displaystand captioned-figure pointable-component">
+        <figure class="draw-displaystand captioned-figure pointable-component">
           <img alt="" class="book-cover fit-img">
           <figcaption></figcaption>
         </figure>

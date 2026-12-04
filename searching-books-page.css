@@ -1,4 +1,13 @@
+:root {
+    --shelf-w : clamp(800px, 60vw, 2550px);
+    --shelf-h : clamp(800px, 85dvh, 1250px);
+    --frame-k : calc(var(--shelf-h) / 3969);
+    --logo-w : min(calc(201.6px + (var(--shelf-h) - 800px) * 0.377), calc(var(--shelf-w) * 0.2));
+}
+
 body {
+    overflow-y : auto;
+
     background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/daytime-bookshelf-mid.webp");
 }
 
@@ -6,22 +15,197 @@ main {
     position : relative;
     z-index : 1;
 
-    background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/daytime-back-panel.webp");
+    background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/back-panel.webp");
+    background-size : 100% 100%;
+    background-clip : padding-box;
+    background-origin: padding-box;
+    background-repeat : no-repeat;
+
+    border-image-source : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/shelf-frame.webp");
+    border-image-slice: 650 577 660;
+    border-style : solid;
+    border-width : calc(440 * var(--frame-k)) calc(340 * var(--frame-k)) calc(450 * var(--frame-k));
+    border-image-width : 1.48 1.7 1.47;
+
+    display : grid;
+    grid-template-rows : auto 1fr auto;
+    grid-template-areas : 
+    "search"
+    "browse"
+    "review";
+
+    width : var(--shelf-w);
+    height: var(--shelf-h);
+    container-type: inline-size;
+    flex : none;
+
+    color : var(--color-ink-on-dark);
+}
+
+
+/* 基於main */
+.shelf-tier {
+    --board-k : calc(var(--frame-k) * 0.5);
+
+    position : relative;
+    padding : 2cqw;
+}
+
+.tier-drawer::after,
+.tier-browse::after {
+    content : "";
+    position : absolute;
+    left : 0;
+    right: 0;
+    bottom:0;
+    height : calc(310 * var(--board-k));
+
+    border-image-source : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/shelf.webp");
+    border-image-slice : 0 335 fill;
+    border-style : solid;
+    border-width : 0 calc(335 * var(--board-k));
+}
+
+#goto-personal-page-link {
+    position : absolute;
+    z-index : 10;
+    bottom : calc((100% + 425 * var(--frame-k)) );
+    left : calc(5 * var(--frame-k));
+}
+
+#personal-page-btn {
+    flex-direction : row;
+}
+
+#personal-page-img {
+    height : 4cqw;
+    width : auto;
+}
+
+/**搜尋欄**/
+.tier-drawer {
+    grid-area : search;
+
+    
+    padding-bottom : calc(310 * var(--board-k) + 0.3cqw);
+}
+
+#search-form {
+    display : grid;
+    grid-template-columns : 1fr var(--logo-w) 1fr;
+    grid-template-rows : repeat(2, 4cqw);
+    grid-template-areas : 
+    "search spacing category"
+    "search tools category";
+}
+
+#tabs-group {
+    grid-area : search;
+    align-self : start;
+}
+
+#search-field {
+    grid-area : search;
+    align-self: end;
+}
+
+#drawer-group {
+    grid-area : category;
+
+    display : flex;
+    justify-content : space-around;
+    text-align : center;
+
+    z-index : 5;
+}
+
+.category-drawer {
+    display : flex;
+    flex-direction : column;
+
+    width : 10cqw;
+    align-self: end;
+    cursor: pointer;
+}
+
+.category-drawer::after {
+    content : "";
+
+    background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/drawer.webp");
+    background-size : 100% 100%;
+    background-repeat: no-repeat;
+    aspect-ratio : 3328 / 2146;
+}
+
+#search-tool-button {
+    grid-area : tools;
+    
+    align-self: end;
+    justify-self : center;
+}
+
+fieldset {
+  border : none;
+}
+
+
+/**展示欄**/
+.tier-browse {
+    grid-area : browse;
+}
+
+#book-list {
+    display : grid;
+    grid-template-columns : repeat(6, 1fr);
+    grid-template-rows : repeat(2, 1fr);
+}
+
+.book-displaystand {
+    background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/book-displaystand.webp");
+    background-size : contain;
     background-position : center;
     background-repeat : no-repeat;
 
-    width : min(100vw, calc(100dvh * (2752 / 1536)));
-    max-width : 2300px;
-    aspect-ratio: 2752 / 1536;
-    container-type: inline-size;
+    aspect-ratio : 3 / 4;
+    height : 100%;
 }
 
+.book {
+    flex : 1;
+    width : 100%;
+    min-height : 0;
+    object-fit : contain;
+}
+
+#batch-controls {
+    display : flex;
+    justify-content: space-around;
+}
+
+#batch-indicator {
+    font-size : var(--text-title);
+    color : var(--color-ink-on-dark);
+}
+
+#batch-controls[data-batches="1"] {
+    visibility : hidden;
+}
+
+
+/**預覽欄**/
+.tier-review {
+    grid-area : review;
+}
+
+
+/*共用工具*/
 #homepage-logo {
-    width : 14%;
+    width : var(--logo-w);
 }
 
 #vine-setting {
-    right : 5%;
+    right : calc((50% - (var(--shelf-w) / 2)) + var(--frame-k));
     
-    width : 15%;
+    width : var(--logo-w);
+    font-size : clamp(8px, calc(var(--frame-k) * 90), 20px);
 }

@@ -1,3 +1,8 @@
+:root {
+    --scene-ratio : calc(2752 / 1536);
+    --scene-w : min(100vw, calc(100dvh * var(--scene-ratio)));
+}
+
 body {
     background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/index-img/daytime-wooden-board-background.webp");
 }
@@ -11,10 +16,10 @@ body {
     background-position : center;
     background-repeat : no-repeat;
 
-    width : min(100vw, calc(100dvh * (2752 / 1536)));
+    width : var(--scene-w);
     max-width : 3000px;
     height : 100dvh;
-    aspect-ratio : 2752 / 1536;
+    aspect-ratio : var(--scene-ratio);
     container-type : inline-size;
 }
 

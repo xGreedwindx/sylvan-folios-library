@@ -302,8 +302,8 @@ main {
     visibility : hidden;
 }
 
-.book-displaystand {
-    background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/Book-displaystand-Illustration.webp");
+.draw-displaystand {
+    background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/personal-page-img/book-displaystand-Illustration.webp");
     background-size : contain;
     background-position : center;
     background-repeat : no-repeat;
@@ -326,7 +326,7 @@ main {
 }
 
 #vine-setting {
-    right : calc((50% - (var(--book-w) / 2)) + var(--book-w) * 0.05);
+    right : max(-50px,calc((50% - (var(--book-w) / 2)) + var(--book-w) * 0.05));
 
     width : calc(var(--book-w) * 0.15);
 }

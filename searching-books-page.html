@@ -44,23 +44,139 @@
     </header>
 
     <main>
+      <h1 class="visually-hidden">檢索書籍</h1>
 
-      <section>
+      <search class="shelf-tier tier-drawer">
+        <h2 class="visually-hidden">查詢書籍</h2>
+        <form id="search-form">
+          
+          <fieldset id="tabs-group">
+            <legend class="visually-hidden">排序</legend>
+            
+            <input type="radio" id="latest-sort" class="sort-tab" name="sort" value="latest" checked>
+            <label for="latest-sort">最新</label>
+            
+            <input type="radio" id="popular-sort" class="sort-tab" name="sort" value="popular">
+            <label for="popular-sort">熱門</label>
+            
+            <input type="radio" id="publication-date-sort" class="sort-tab" name="sort" value="publication-date">
+            <label for="publication-date-sort">出版日期</label>
+          </fieldset>
+          
 
-        <div>
-           
-          <label>
-            <input>
-          </label>
+          <div id="search-field">
+            <label for="search-keyword">搜尋欄</label>
+            <input
+             type="search"
+             id="search-keyword"
+             name="search-keyword"
+             placeholder="請輸入書名、作者關鍵字"
+            >
+          </div>
+
+          
+          <fieldset id="drawer-group">
+            <legend class="visually-hidden">分類</legend>
+            
+            <input type="checkbox" id="children-books" class="visually-hidden" name="category" value="children">
+            <label for="children-books" class="category-drawer">童書&雜誌</label>
+            
+            <input type="checkbox" id="normal-books" class="visually-hidden" name="category" value="normal">
+            <label for="normal-books" class="category-drawer">一般書籍</label>
+
+            <input type="checkbox" id="professional-books" class="visually-hidden" name="category" value="professional">
+            <label for="professional-books" class="category-drawer">專業書籍</label>
+
+          </fieldset>
+
+          <div id="search-tool-button">
+            <button type="submit" id="submit-button">查詢</button>
+            <button type="reset" id="reset-button">重置</button>
+          </div>
+          
+        </form>
+      </search>
+
+
+      <section class="shelf-tier tier-browse">
+        <h2 class="visually-hidden">書籍展示</h2>
+        
+        <template id="book-display">
+          <a href="#book-review" class="review-link"> 
+            <figure class="book-displaystand captioned-figure pointable-component">
+              <img src=""
+               alt=""
+               class="book fit-img"
+              >
+              <figcaption class=""></figcaption>
+            </figure>
+          </a>
+        </template>
+
+        <ol role="list" id="book-list">
+
+          <li>
+            <a href="" class="review-link"> 
+              <figure class="book-displaystand captioned-figure pointable-component">
+                <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/book-placeholder.webp"
+                alt=""
+                class="book fit-img"
+                >
+                <figcaption class="">書名</figcaption>
+              </figure>
+            </a>
+          </li>
+          
+        </ol>
+
+        <div id="batch-controls" data-current="1" data-batches="1">
+
+          <button
+           type="button"
+           id="prev-batch-btn"
+           class="inner-arrow-btn"
+           aria-label="上一批書籍"
+           disabled
+          >◀</button>
+
+          <span
+           id="batch-indicator"
+           aria-live="polite"
+          > 1 / 1 
+          </span>
+
+          <button
+           type="button"
+           id="next-batch-btn"
+           class="inner-arrow-btn"
+           aria-label="下一批書籍"
+           disabled
+          >▶</button>
 
         </div>
+      </section>
+
+      
+      <section id="book-review" class="shelf-tier tier-review">
+        <h2 class="visually-hidden">書籍概要</h2>
+
+        <img alt="" class="fit-img">
+        <h3>書籍標題</h3>
+        <p>作者</p>
+        <p>書籍內容</p>
+        <a href=""></a>
 
       </section>
 
-
-      <section>
-
-      </section>
+      <a href="personal-page.html" id="goto-personal-page-link">
+        <figure id="personal-page-btn" class="captioned-figure pointable-component">
+          <img src="https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/quill-and-ink-eye-level%20view.webp"
+           alt=""
+           id="personal-page-img"
+          >
+          <figcaption>返回書庫</figcaption>
+        </figure>
+      </a>
 
     </main>
 
