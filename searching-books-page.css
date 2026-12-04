@@ -28,7 +28,7 @@ main {
     border-image-width : 1.48 1.7 1.47;
 
     display : grid;
-    grid-template-rows : auto 1fr auto;
+    grid-template-rows : auto minmax(0, 1fr) auto;
     grid-template-areas : 
     "search"
     "browse"
@@ -49,6 +49,11 @@ main {
 
     position : relative;
     padding : 2cqw;
+}
+
+.tier-drawer,
+.tier-browse {
+    padding-bottom : calc(310 * var(--board-k) + 0.3cqw);
 }
 
 .tier-drawer::after,
@@ -85,9 +90,6 @@ main {
 /**搜尋欄**/
 .tier-drawer {
     grid-area : search;
-
-    
-    padding-bottom : calc(310 * var(--board-k) + 0.3cqw);
 }
 
 #search-form {
@@ -152,25 +154,30 @@ fieldset {
 /**展示欄**/
 .tier-browse {
     grid-area : browse;
+
+    display : grid;
+    grid-template-rows : minmax(0, 1fr) auto;
 }
 
 #book-list {
     display : grid;
-    grid-template-columns : repeat(6, 1fr);
-    grid-template-rows : repeat(2, 1fr);
+    grid-template-columns : repeat(6, minmax(0, 1fr));
+    grid-template-rows : repeat(2, minmax(0, 1fr));
+
+    list-style : none;
 }
 
 .book-displaystand {
+    height : 100%;
+    aspect-ratio : 3 / 4;
+}
+
+.book {
     background-image : url("https://mfzziekttcmyhiyplwxn.supabase.co/storage/v1/object/public/site-assets/searching-books-page-img/book-displaystand.webp");
     background-size : contain;
     background-position : center;
     background-repeat : no-repeat;
 
-    aspect-ratio : 3 / 4;
-    height : 100%;
-}
-
-.book {
     flex : 1;
     width : 100%;
     min-height : 0;
@@ -194,7 +201,42 @@ fieldset {
 
 /**預覽欄**/
 .tier-review {
+    display : grid;
     grid-area : review;
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas: 
+        "cover title summary"
+        "cover author link";
+    column-gap : 5cqw;
+}
+
+.review-cover {
+    grid-area : cover;
+
+    height : 10cqw;
+    width : auto;
+}
+
+.review-title {
+    grid-area : title;
+}
+
+.review-author {
+    grid-area : author;
+}
+
+.review-summary {
+    grid-area : summary;
+
+    display : -webkit-box;
+    -webkit-box-orient : vertical;
+    -webkit-line-clamp : 3;
+    line-clamp : 3;
+    overflow : hidden;
+}
+
+.review-link-detail {
+    grid-area : link;
 }
 
 
